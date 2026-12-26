@@ -16,7 +16,7 @@ AI의 도움을 받아 만들었다. 방향과 규칙은 내가 정했고, 점 �
 
 | | |
 |---|---|
-| 판 | 2.300 (2026년 11월 23일) |
+| 판 | 2.301 (2026년 12월 26일) |
 | 굵기 | 가변 200~800, 고정 굵기 일곱 개(ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold) |
 | 기울임꼴 | 굵기마다 하나씩 일곱 개와 가변 기울임꼴. 격자만 11.31° 기울였다 |
 | 파일 | OTF, TTF, 가변 TTF, 웹용 WOFF2 |
@@ -69,6 +69,8 @@ AI의 도움을 받아 만들었다. 방향과 규칙은 내가 정했고, 점 �
 
 받침이 세 단까지 내려가는 글자(꿈, 굴, 뚫 같은)가 있어 한 줄이 깊다. 인디자인의 자동 행간(120%)으로는 줄이 겹치니 행간은 직접 넣고, 커닝은 '메트릭'으로 둔다.
 
+세로로 짜면 괄호, 줄표, 말줄임표, 따옴표, 쉼표(、), 마침표(。)가 세로용 모양으로 바뀐다. 글자마다 접혀 내려간 깊이만큼 자리를 잡아서, 받침이 깊은 글자도 다음 글자와 겹치지 않는다.
+
 크기가 달라도 점 지름을 같게 맞추려면 크기에 따라 굵기를 바꾼다. Regular 20pt를 기준으로 하면 8pt는 800, 12pt는 578, 40pt는 250, 60pt는 200이다. 자세한 값은 [사용안내.txt](사용안내.txt)에 있다.
 
 ## 설치
@@ -101,6 +103,18 @@ OTF와 TTF, 가변과 고정 굵기는 모두 같은 이름(Folded Dot, 접힌�
 }
 body { font-family: "Folded Dot"; line-height: 2.4; }
 ```
+
+## 2.300을 받았다면
+
+인디자인을 끄고, 깔려 있던 접힌점체를 지운 다음 2.301을 깐다. 글자 모양과 가로 폭, 커닝은 2.300과 같다.
+
+- **TTF로 짠 인디자인 문서**는 한번 살펴본다. 2.300에서는 다른 한글 글꼴과 섞어 쓴 줄에서 접힌점체가 글자 크기의 절반쯤 떠 있었다. 이제 옆 글자와 같은 높이로 내려오고, 그만큼 줄 높이도 달라진다. 접힌점체만 쓴 글 상자는 첫 줄이 조금 올라간다(14pt 글자에서 1.8pt).
+- **OTF로 짠 가로 글**은 글줄이 0.3pt 안쪽으로만 움직인다(20pt 글자). 글꼴 메뉴에는 한글 이름으로 뜬다.
+- **세로로 짠 글**은 OTF와 TTF 모두 글자 사이가 달라진다.
+
+맥에서 OTF 이름이 계속 영문으로 보이면 인디자인을 끄고, 파인더의 '폴더로 이동'에서 `~/Library/Caches/Adobe InDesign`을 연 뒤 그 안의 `AdobeFnt_OSFonts.lst`를 찾아 지운다. 인디자인이 켜지면서 새로 만드는 파일이다.
+
+맥의 크롬 브라우저와 인디자인 2027에서 확인했다. 2.301을 종이에 찍어 보거나 일러스트레이터, 포토샵, 윈도에서 써 보지는 못했다.
 
 ## 견본
 
@@ -142,7 +156,7 @@ Made with the help of AI. Han Haram set the direction and the rules; the dot pla
 
 | | |
 |---|---|
-| Version | 2.300 (2026-11-23) |
+| Version | 2.301 (2026-12-26) |
 | Weights | Variable, wght 200 to 800, plus seven static weights |
 | Italics | Seven static italics and a variable italic. Only the grid is slanted, 11.31° |
 | Characters | 11,172 Hangul syllables, 161 jamo, 417 Latin, 69 Greek, 66 Cyrillic, all KS X 1001 symbols, 4,888 KS Hanja. 17,550 in total. No kana. |
@@ -152,6 +166,8 @@ The weight axis changes only the dot radius, from 8 at 200 to 60 at 800. The gri
 The italics keep every dot round and slant only the grid, 20 units per row. Dots at the same height move by the same amount, so widths, spacing and kerning match the uprights. Uprights and italics are linked as one family, so Cmd+I picks the real italic instead of a synthetic slant.
 
 Set body text at about 240% line height. 200% is the tightest value at which dots on neighbouring lines do not touch (190% if you use weights up to 600). Turn kerning on and use tracking 0 for text and −50 for headings. Set leading by hand: the 120% auto leading in InDesign makes lines collide.
+
+2.301 adds vertical setting: brackets, dashes, ellipses, quotation marks, commas and periods switch to vertical forms, and every glyph takes a vertical advance that follows its own depth, so folded finals do not run into the next letter. The OTFs now show their Korean name in InDesign. The TTFs used to float by about half the type size in InDesign when mixed with another Korean font on a line; they now sit at the same height as the OTFs, so please look over existing InDesign documents set with the 2.300 TTFs. Letterforms, widths and kerning are unchanged. Checked in Chrome and InDesign 2027 on macOS, not in print, Illustrator, Photoshop or Windows.
 
 The Hanja and nine symbols were made by extracting skeletons from Noto Sans CJK KR (© 2014-2021 Adobe, SIL OFL 1.1) and re-dotting them with the same rules, so the whole font is released under the SIL Open Font License 1.1. The license does not apply to anything you make with the font.
 
